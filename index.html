@@ -1,25 +1,193 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tangkwa Games</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Duck Hideaway 3D</title>
 <style>
-*{box-sizing:border-box}body{background:#fff9e9 radial-gradient(#e8d9bc66 1px,transparent 1.5px) 0 0/22px 22px;color:#35274a;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;margin:0;min-height:100svh;display:grid;place-items:center}main{width:min(92%,940px);margin:38px auto;text-align:center}h1{font-size:clamp(32px,7vw,73px);letter-spacing:-.06em;line-height:1;margin:0 0 35px;font-weight:1000;text-shadow:0 4px white}em{color:#ea644d;font-style:normal}a{display:grid;grid-template-columns:54% 46%;border:4px solid;background:#fffef9;border-radius:36px;overflow:hidden;text-align:left;color:inherit;text-decoration:none;box-shadow:0 9px #35274a;transition:.2s}a:hover,a:focus-visible{transform:translateY(-4px);box-shadow:0 13px #35274a}svg{width:100%;height:100%;min-height:350px;background:#8ddedb}article{align-self:center;padding:clamp(22px,4vw,44px)}small{font-size:13px;font-weight:900;letter-spacing:.12em;color:#397666}h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.04em;line-height:1.04;margin:14px 0}p{line-height:1.55;font-size:17px;font-weight:550}b{display:inline-block;background:#ffcd4b;font-size:21px;padding:12px 30px;border:3px solid;border-radius:22px;box-shadow:0 4px;font-weight:900}footer{font-size:14px;font-weight:650;margin-top:32px;color:#665a76}@media(max-width:730px){main{max-width:480px;margin:24px auto}a{display:block}svg{display:block;height:clamp(200px,59vw,310px);min-height:0}h1{margin-bottom:22px}article{text-align:center}p{margin:10px 0 16px}h2{margin:8px 0}b{width:100%}}
+*{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;overflow:hidden;color:#443952;background:#afe6eb;font:800 16px Trebuchet MS,system-ui,sans-serif}canvas,main,aside,section{position:absolute;inset:0;width:100%;height:100dvh}button,header b,output{font:inherit;color:inherit;border:3px solid white;background:#fffaf0;border-radius:22px;padding:10px 16px;box-shadow:0 4px #48345130;cursor:pointer}button:active{transform:scale(.93)}header{position:absolute;top:12px;left:3%;right:3%;display:flex;gap:6px;align-items:center}#clock{margin-right:auto}output{position:absolute;left:50%;top:74px;transform:translateX(-50%);white-space:nowrap;color:white;background:#443957;border:0;pointer-events:none}main,section{display:grid;place-items:center;background:#38225726}article{text-align:center;border:5px solid white;background:#fffcf1f7;border-radius:36px;padding:22px;width:min(92%,365px);box-shadow:0 10px #54425938,0 24px 80px #38244744;max-height:96dvh;overflow:auto;touch-action:pan-y}h1{font-size:42px;line-height:1;margin:6px;letter-spacing:-2px}em{color:#ec8730;font-style:normal}#art{font-size:48px}p{line-height:1.45;margin:12px 0}article button{width:100%;margin:6px 0;background:#e1f4e7}#play{background:#ffcc45;font-size:24px;box-shadow:0 5px #d7932d}.on{outline:3px solid #ec8935}small{display:block;margin-top:10px;line-height:1.55;color:#726582}aside{pointer-events:none}aside>*{pointer-events:auto;position:absolute;bottom:22px}#joy{left:20px;width:114px;height:114px;border-radius:100%;border:4px solid white;background:#fff8;display:grid;place-items:center}i{width:54px;height:54px;background:#ffcb45;border-radius:100%;border:4px solid #fff4bb;box-shadow:0 4px #cd8734}aside button b, #joy i{pointer-events:none}aside button{border-radius:100%;width:72px;height:72px;padding:0;color:white;font-size:13px}aside b{font-size:23px;display:block}#use{right:18px;background:#37ac77;width:84px;height:84px}#run{right:111px;background:#e96069}#call{right:28px;bottom:118px;background:#d59128}#turn{left:25px;bottom:148px}#turn button{background:#fffc;color:#483451;width:48px;height:44px;font-size:25px}section{background:#30203ede;color:white;text-align:center;font-size:9vmin}section div{animation:jump .4s cubic-bezier(.2,.85,.3,1.35)}section svg{display:block;width:75vmin}@keyframes jump{from{transform:scale(.04) rotate(-12deg)}to{transform:scale(1)}}[hidden]{display:none!important}@media(max-width:520px){header>*{padding:8px!important;font-size:14px}output{font-size:14px;top:62px}}@media(max-height:550px){article{padding:10px 16px}#art{font-size:25px}h1{font-size:28px}p,small{margin:4px;font-size:13px}article button{padding:5px;margin:4px 0}#play{font-size:18px}}
 </style>
-<main><h1>Tangkwa <em>Games</em></h1>
-<a href="./duck-hideaway/index.html">
-<svg viewBox="0 0 500 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<circle cx="98" cy="90" r="46" fill="#ffe987"/><path fill="#fffdf3" d="M236 98q-2-28 36-27c4-52 83-52 90 0q37-3 40 27ZM-15 145q8-37 40-32c5-42 70-42 76-1q37-3 40 33Z"/>
-<path fill="#8acb86" d="M0 205Q88 110 250 202T500 146V420H0"/>
-<g stroke="#493250" stroke-width="5" stroke-linejoin="round">
-<path fill="#fff0c1" d="M60 189h114v94H60z"/><path fill="#f88069" d="M39 194l77-71 79 71Z"/><path fill="#71b9bd" d="M80 210h30v31H80zM127 276v-53a15 15 0 0130 0v53"/>
-<path fill="#ed9b55" d="M295 208Q268 182 285 110L344 142Q373 135 403 145L457 108Q470 160 453 194C490 314 244 307 295 208Z"/>
-<path fill="#ffb9b2" stroke="none" d="M297 134l24 17-24 10M446 133l-23 19 22 11"/>
-<g fill="#35274a" stroke="none"><ellipse cx="333" cy="196" rx="9" ry="13"/><ellipse cx="403" cy="196" rx="9" ry="13"/></g>
-<path d="M349 215q8 15 19 1 10 14 19-1M364 210h8l-4 5Z" fill="none" stroke-linecap="round"/>
-<path fill="#48ae82" d="M-20 310q14-90 103-67 36-64 113-10 38-42 110 33 28-38 77-8 54-64 134-9v200H-20Z"/>
-<path fill="#ffda48" d="M122 390q-49-41 9-100c-61-144 155-172 160-52q8 51-54 70 45 82-13 93Z"/>
-<path fill="#ff913d" d="M265 247q86 4 29 25-54 13-29-25Z"/>
-<ellipse cx="234" cy="235" rx="10" ry="15" fill="#35274a"/><circle cx="231" cy="230" r="4" fill="white" stroke="none"/><ellipse cx="198" cy="259" rx="18" ry="9" fill="#ff9f84" stroke="none"/>
-<path fill="#ff536d" d="M164 175q-73-61-50 17 6 20 54-3 51 16 47-8-1-65-51-6Z"/><circle cx="166" cy="181" r="13" fill="#ff8092"/>
-<path fill="#86ce64" d="M-24 362q22-92 100-50 32-17 70 31 68-53 118 9 8-65 85-48 79-78 164 20v130H-24Z"/></g>
-<g fill="#fff8ca"><circle cx="57" cy="344" r="9"/><circle cx="317" cy="335" r="10"/><circle cx="425" cy="317" r="8"/></g></svg>
-<article><small>HIDE &amp; SEEK</small><h2>Duck Hideaway 3D</h2><p>You’re the duck with the red bow! Find a cozy hiding spot and outsmart Kitty until bedtime.</p><b>▶ Play now</b></article></a>
-<footer>Touch, keyboard or controller · Jump scares can be turned off before play</footer></main></html>
+<canvas></canvas><header><b id=count>🐥 5–10</b><b id=clock>🌙 45</b><button id=mute aria-label="Sound">🔊</button><button id=pause aria-label="Pause">Ⅱ</button></header><output hidden></output>
+<aside hidden><div id=joy><i></i></div><div id=turn><button>↶</button> <button>↷</button></div><button id=use><b>A</b>HIDE</button><button id=run><b>B</b>RUN</button><button id=call><b>Y</b>QUACK</button></aside>
+<main><article><div id=art>🐥 🌷 🐱</div><h1>Duck<br><em>Hideaway 3D</em></h1><p>You’re the duck with the red bow!<br>Hide from Kitty until bedtime.<br>Follow 👻 to the Spooky Zone!</p><button class=on id=play>▶ PLAY</button><button id=mode>⭐ Tricky</button><button id=scare>😼 Jump scare ON</button><small id=pad>🎮 Press a controller button to connect</small><small>Move · Left stick / WASD　Camera · Right stick / Z X<br>Hide · A / E　Run · B / Space　Quack · Y / Q</small></article></main>
+<section hidden><div><svg viewBox="0 0 400 365"><path d="M52 168Q4 6 48 21L151 83Q201 68 249 83L352 21Q396 6 348 168Q393 243 335 310Q291 359 200 359Q106 359 60 306Q8 244 52 168" fill="#f6a14e" stroke="#633a50" stroke-width="9"/><path d="M66 121L52 47 125 93M334 121L348 47 275 93" fill="#ffb0ae"/><path d="M165 83L180 135 193 80M207 80L220 135 235 83" fill="#c77443"/><ellipse cx="200" cy="273" rx="121" ry="81" fill="#fff0d1"/><g fill="#392743"><ellipse cx="125" cy="189" rx="49" ry="58"/><ellipse cx="275" cy="189" rx="49" ry="58"/></g><g fill="white"><circle cx="107" cy="167" r="17"/><circle cx="257" cy="167" r="17"/><circle cx="145" cy="209" r="8"/><circle cx="295" cy="209" r="8"/></g><path d="M181 235Q200 226 219 235Q220 242 200 255Q180 242 181 235" fill="#b85f70"/><path d="M166 266Q200 278 234 266Q238 324 200 324Q162 324 166 266" fill="#4b2c47"/><ellipse cx="200" cy="308" rx="23" ry="12" fill="#f58e9c"/><path d="M168 267L177 287 190 272M232 267L223 287 210 272" fill="white"/><path stroke="#633a50" stroke-width="5" d="M92 269L12 252M94 286L18 298M308 269L388 252M306 286L382 298"/></svg>MEOW!</div></section>
+<script>
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),pick=a=>a[Math.floor(Math.random()*a.length)],dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),opts=[...document.querySelectorAll('article button')];
+let W,H,S,A=.52,C,B,t=0,cam={},p,cat,homes,spots,ducks,flowers,hide,near,check,target,lure,wait,left,stay,search,cd,dash,noise,callcd,patrol,phase='menu',level=1,scare=true,sound=true,ac,last=0;
+function size(){W=innerWidth;H=innerHeight;let d=Math.min(2,devicePixelRatio);cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);S=Math.max(21,Math.min(60,W/13,H/10))}onresize=size;size();
+function audio(){try{ac??=new AudioContext;ac.resume()}catch{}}
+const tracks=['music-32s-56a85e37af53.wav','music-1.2s-2655cba27cf3.wav','music-1.4s-5fce510a1738.wav'].map((src,i)=>{
+let a=new Audio(src);a.loop=i===0;a.volume=[.20,.55,.46][i];a.preload='auto';return a});
+function syncAudio(){for(let a of tracks){a.muted=!sound;if(!sound||phase==='pause'||phase==='menu')a.pause()}
+if(sound&&phase==='play')tracks[0].play().catch(()=>{});else tracks[0].pause()}
+function effect(i){let a=tracks[i];if(!sound||a.readyState<2)return false;a.currentTime=0;a.play().catch(()=>{});return true}
+function beep(a,b,d=.2,delay=0){if(!ac||!sound)return;let o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+delay;o.type='triangle';o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.045,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}
+function free(x,z,r=.36){return Math.max(Math.abs(x),Math.abs(z))<14.6&&!homes.some(h=>Math.abs(x-h.x)<1.7+r&&Math.abs(z-h.z)<1.5+r)}
+function point(){let x,z;do{x=Math.random()*27-13.5;z=Math.random()*27-13.5}while(!free(x,z,.95));return{x,z}}
+function reset(){
+homes=[];spots=[{x:1,z:1,k:'Bush'}];flowers=[];A=.52;
+for(let x=-10.5;x<12;x+=7)for(let z=-10.5;z<12;z+=7){
+if(x===z&&Math.abs(x)<4)continue;
+let door={x:x-.4,z:z+2.15,k:'Door'};spots.push(door);homes.push({x,z,door,k:'home',color:pick(['#ef8676','#79bfb8','#e7ad50','#9987db','#dd8fc1'])})}
+for(let j=0;j<500&&spots.length<42;j++){let o=point();if(spots.every(s=>dist(s,o)>2.25)&&Math.hypot(o.x,o.z)>2.4)spots.push({...o,k:['Bush','Box','Bin','Car','Bush'][spots.length%5]})}
+for(let i=0;i<200;i++)flowers.push({...point(),color:pick(['#fff','#ff95ac','#ffe97f'])});
+p={x:0,z:0,k:'duck'};cat={x:-12,z:0,k:'cat'};cam={x:0,z:0};ducks=[p];let n=5+Math.floor(Math.random()*6);
+while(ducks.length<n)ducks.push({...point(),k:'duck',dest:pick(spots)});
+hide=near=check=target=lure=null;stay=search=cd=dash=noise=callcd=patrol=0;wait=[9,7,5][level];left=[35,45,60][level]
+homes[0].color='#614183';spooked=false;pop=0}let spooked=false,pop=0;reset();
+function P(x,y,z){x-=cam.x;z-=cam.z;return[W/2+S*(C*x-B*z),H*.48+S*((B*x+C*z)*.62-y*.785)]}
+function poly(v,col){c.beginPath();v.forEach((a,i)=>{let q=P(...a);i?c.lineTo(...q):c.moveTo(...q)});c.closePath();c.fillStyle=col;c.fill()}
+function ground(x,z,w,d,col,y=0){poly([[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2]],col)}
+function box(x,z,w,d,y,h,col,side=col){let l=x-w/2,r=x+w/2,n=z-d/2,f=z+d/2,u=y+h,X=B>0?r:l,Z=C>0?f:n;
+poly([[l,y,Z],[r,y,Z],[r,u,Z],[l,u,Z]],side);let v=[[X,y,n],[X,y,f],[X,u,f],[X,u,n]];poly(v,side);poly(v,'#40235224');ground(x,z,w,d,col,u);ground(x,z,w,d,'#fff2',u)}
+function dot(x,z,y,r,col,sy=1){let [a,b]=P(x,y,z);r*=S;c.beginPath();c.ellipse(a,b,r,r*sy,0,0,7);c.fillStyle=col;c.fill();if(r>5&&sy>.55){let g=c.createRadialGradient(a-r*.3,b-r*.35,0,a,b,r);g.addColorStop(0,'#fff4');g.addColorStop(.55,'#fff0');g.addColorStop(1,'#4d204329');c.fillStyle=g;c.fill()}}
+function label(o,y,s,col='#443955'){c.font='900 21px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='white';c.fillStyle=col;let q=P(o.x,y,o.z);c.strokeText(s,...q);c.fillText(s,...q)}
+function draw(o){
+let {x,z,k}=o;dot(x,z,.01,.74,'#35535130',.43);
+if(k==='home'){
+c.save();if(dist(p,o)<4.4&&(x-p.x)*B+(z-p.z)*C>0)c.globalAlpha=.32;
+box(x,z,3.4,3,0,1.9,o===homes[0]?'#9068ad':'#ffefcf');for(let j=0;j<6;j++)box(x,z,3.8-j*.4,3.4-j*.32,1.9+j*.17,.18,o.color);
+box(x+.65,z-.5,.48,.48,2.6,.8,'#cd896a');box(x+.65,z-.5,.61,.61,3.4,.12,'#ffebc9');
+if(C>0){box(x-.4,z+1.54,.88,.1,0,1.34,hide===o.door?'#473752':'#b97657');dot(x-.14,z+1.61,.66,.07,'#ffdc65');box(x+.72,z+1.55,.82,.1,.7,.78,o===homes[0]?'#ffca55':'#8fcfdb');box(x+.72,z+1.62,.07,.04,.7,.78,'white');box(x+.72,z+1.62,.82,.04,1.08,.06,'white');box(x+.72,z+1.66,.99,.26,.48,.18,'#b27557');for(let i=-1;i<=1;i++)dot(x+.72+i*.29,z+1.7,.75,.14,i?'#ff8ea7':'#ffdf55')}
+box(x+Math.sign(B)*1.74,z,.08,.9,.7,.8,'#8dc5dc');c.restore()
+}else if(k==='Door')ground(x,z,1.3,.7,'#d9a673',.04);
+else if(k==='Box'){box(x,z,1.3,1.1,0,1,'#d7a16b');box(x,z,1.4,1.2,1,.15,'#ebbf89');box(x,z,.24,1.22,1.15,.02,'#fff0c6')}
+else if(k==='Bin'){box(x,z,.9,.9,0,1.2,'#73a5af');box(x,z,1.1,1.1,1.2,.17,'#a5d5db');box(x,z,.32,.2,1.37,.13,'#638696')}
+else if(k==='Car'){box(x,z,2.3,1.15,.3,.65,'#f47779');box(x,z,1.3,1,.95,.59,'#87c4e0');box(x,z,1.4,1.1,1.54,.12,'#ff928d');for(let i of [-1,1])dot(x+i*.7,z+Math.sign(C)*.57,.34,.32,'#453c56')}
+else if(k==='Bush'){for(let j of [-1,1,0]){dot(x+C*j*.5,z-B*j*.5,j?.58:.8,.64,o===check?'#ff8878':'#57b975');dot(x+C*j*.5+B*.29,z-B*j*.5+C*.29,j?.9:1.14,.11,j?'#fff1bf':'#ff9dad')}}
+else{
+let b=o.walk?Math.abs(Math.sin(t*12))*.18:.03*Math.sin(t*3),m=o===p||o===cat?1:.8;
+function d(a,h,r,col,sy=1){dot(x+C*a*(o.dir||1)*m,z-B*a*(o.dir||1)*m,h*m+b,r*m,col,sy)}
+if(o===cat){
+for(let i=0;i<7;i++)d(-.45-i*.08,.45+i*.14,.16,i>4?'#ffebbc':'#e18a41');
+d(0,.72,.62,'#ef9746');for(let j of [-1,1]){d(.29*j,.16,.23,'#ffedcf',.7);let v=(a,y)=>[x+C*a,y+b,z-B*a];poly([v(j*.72,1.65),v(j*.57,2.4),v(j*.1,1.83)],'#ee994e');poly([v(j*.6,1.84),v(j*.55,2.23),v(j*.3,1.91)],'#ffb2aa')}
+d(0,1.52,.76,'#ffad59',.88);d(.06,1.29,.43,'#fff1cc',.6);
+for(let i of [-1,1]){d(.04+i*.31,1.7,.119,'#403045',1.2);d(i*.31,1.76,.036,'white');d(.47*i,1.4,.094,'#ff9789',.58)}d(.08,1.45,.085,'#9a4a56');
+if(wait>0||check||target===p)label(o,2.72,wait>0?'Z z z':'!','#ba4358')
+}else{
+for(let i of [-1,1])d(i*.23,.13,.2,'#f99831',.55);d(-.45,.59,.21,'#ffe367');d(0,.56,.55,'#ffda4c',.88);d(-.2,.56,.31,'#ffec86',.72);d(.1,1.15,.54,'#ffe767');d(.51,1,.25,'#ff9c33',.49);d(.29,1.25,.085,'#392c46',1.2);d(.265,1.29,.025,'white');d(-.04,1.03,.1,'#ffad8a',.55);
+if(o===p){for(let i of [-1,1])d(i*.16,1.69,.17,'#fa4a66',.82);d(0,1.69,.1,'#ff9198')}
+}}}
+
+function marker(o,txt){
+let [x,y]=P(o.x,1,o.z),dx=x-W/2,dy=y-H/2,r=Math.min(1,(W/2-28)/Math.max(1,Math.abs(dx)),Math.max(40,H/2-114)/Math.max(1,Math.abs(dy)));
+if(r===1&&o===cat)return;
+x=W/2+r*dx;y=H/2+r*dy;c.fillStyle=o===cat?'#ffebbf':'#714894';c.beginPath();c.arc(x,y,20,0,7);c.fill();c.textAlign='center';c.font='23px system-ui';c.fillText(txt,x,y+8)
+}
+function spooky(){return p.x<-7&&p.z<-7}
+function paint(){
+C=Math.cos(A);B=Math.sin(A);c.fillStyle='#ace4ee';c.fillRect(0,0,W,H);
+box(0,0,30,30,-.65,.65,'#a9de8d','#78be86');
+for(let i=-14;i<=14;i+=7){ground(i,0,2.45,30,'#f7dfb2');ground(0,i,30,2.45,'#f7dfb2')}
+for(let f of flowers)if(Math.abs(f.x-Math.round(f.x/7)*7)>1.3&&Math.abs(f.z-Math.round(f.z/7)*7)>1.3)dot(f.x,f.z,.04,.09,f.color,.72);
+ground(-11,-11,8,8,'#8458adcc');ground(-7,-11,.12,8,'#ffbf68');ground(-11,-7,8,.12,'#ffbf68');
+for(let j=0;j<14;j++)dot(-11+Math.sin(t*.4+j)*3,-11+Math.cos(j*3)*3,.24,1.3,'#dbb9ff35',.3);
+let all=[...homes,...spots,...ducks.filter(o=>!o.found&&!o.inside&&!(o===p&&hide)),cat].sort((a,b)=>(a.x-b.x)*B+(a.z-b.z)*C);
+for(let o of all){let [x,y]=P(o.x,0,o.z);if(x>-4*S&&x<W+4*S&&y>-4*S&&y<H+5*S)draw(o)}
+if(phase==='play'){
+c.fillStyle=spooky()?'#41207145':'rgba(68,41,127,'+Math.max(0,.24-left/70)+')';c.fillRect(0,0,W,H);
+label(homes[0],4.3,'👻 Spooky Zone','#6f338e');
+if(check)label(check,2.25,'❗ '+Math.ceil(search),'#d54554');
+if(near&&!hide&&near!==check)label(near,2.15,'A','#219962');
+label(p,hide?2.6:2.25+.09*Math.sin(t*4),hide?'🐥':'▼','#e75067');
+marker(cat,'🐱');if(!spooky()&&dist(p,homes[0])>4.8)marker(homes[0],'👻')
+}}
+let keys={},jx=0,jy=0,gx=0,gy=0,look=0,turn=0,old=[],sel=0,delay=0;
+function select(j){sel=(j+3)%3;opts.forEach((o,i)=>o.classList.toggle('on',i===sel))}
+function show(s){phase=s;syncAudio();$('main').hidden=s==='play'||s==='end';$('aside').hidden=$('output').hidden=s!=='play';releaseStick();turn=0;select(0)}
+function mode(){$('#mode').textContent=['🌼 Gentle','⭐ Tricky','🔥 Super tricky'][level]}
+function start(){audio();if(phase!=='pause'){reset();tracks[0].currentTime=0;beep(450,240)}mode();show('play')}
+function pause(){if(phase==='pause')start();else if(phase==='play'&&!pop){show('pause');$('#art').textContent='🐥 💤';$('h1').textContent='Paused';$('p').textContent='Kitty is waiting for you.';$('#play').textContent='▶ RESUME';$('#mode').textContent='↻ Restart round'}}
+function surprise(){
+if(!scare)return;pop=1.05;$('section').hidden=false;if(!effect(2)){beep(100,60,.7);beep(330,640,.21);beep(630,166,.75,.18)}
+}
+function end(win){
+show('end');if(!win)surprise();else{beep(440,880,.4);beep(660,1000,.45,.25)}
+setTimeout(()=>{$('section').hidden=true;pop=0;show('menu');$('#art').textContent=win?'🏆 🐥 🌙':'🐱 💛 🐥';$('h1').textContent=win?'You escaped!':'Found you!';$('p').textContent=win?'Ready for another adventure?':'Press B to dash out of danger!';$('#play').textContent='▶ PLAY AGAIN';mode()},1150)}
+$('#play').onclick=start;$('#mode').onclick=()=>{if(phase==='pause'){phase='menu';start()}else{level=(level+1)%3;mode()}};
+$('#scare').onclick=()=>{scare=!scare;$('#scare').textContent=scare?'😼 Jump scare ON':'😺 Jump scare OFF'};
+$('#pause').onclick=pause;$('#mute').onclick=()=>{audio();sound=!sound;syncAudio();$('#mute').textContent=sound?'🔊':'🔇';beep(400,280)};
+function action(i){
+if(phase!=='play'||pop)return;
+if(!i){if(hide){hide=null;stay=0;beep(410,660)}else if(near){hide=near;p.x=hide.x;p.z=hide.z;stay=0;beep(650,940)}else beep(200,140)}
+if(i===1&&cd<=0){hide=null;stay=0;dash=.8;cd=4;beep(250,760)}
+if(i===3&&callcd<=0){noise=3.5;callcd=5;lure={x:p.x,z:p.z};if(!effect(1)){beep(450,220);beep(510,270,.16,.18)}}
+}
+for(let [name,i] of [['use',0],['run',1],['call',3]]){
+  const button=$('#'+name);
+  button.onpointerdown=e=>{
+    if(e.button!==0)return;
+    e.preventDefault();
+    button.setPointerCapture(e.pointerId);
+    action(i);
+  };
+  button.onclick=e=>{if(e.detail===0||!window.PointerEvent)action(i)};
+}
+document.querySelectorAll('#turn button').forEach((o,i)=>{o.onpointerdown=e=>{o.setPointerCapture(e.pointerId);turn=i*2-1};o.onpointerup=o.onpointercancel=()=>turn=0});
+let stick=$('#joy'),finger;
+function joystick(e){if(e.pointerId!==finger)return;let r=stick.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.max(33,Math.hypot(x,y));jx=x/l;jy=y/l;$('i').style.transform='translate('+jx*31+'px,'+jy*31+'px)'}
+function releaseStick(e){
+  if(e&&finger!==e.pointerId)return;
+  finger=null;jx=jy=0;$('i').style.transform='';
+}
+stick.onpointerdown=e=>{
+  if(finger!=null||e.button!==0)return;
+  e.preventDefault();finger=e.pointerId;stick.setPointerCapture(finger);joystick(e)
+};
+stick.onpointermove=joystick;
+stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=releaseStick;
+onkeydown=e=>{let k=e.key.toLowerCase();if([' ','enter','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();keys[k]=1;if(e.repeat)return;
+if(k==='escape'||k==='p')pause();else if(!$('main').hidden){if(k==='arrowup')select(sel-1);if(k==='arrowdown')select(sel+1);if(k==='enter'||k===' ')opts[sel].click()}else if(['e',' ','q'].includes(k))action({'e':0,' ':1,q:3}[k])};
+onkeyup=e=>keys[e.key.toLowerCase()]=0;onblur=()=>{releaseStick();turn=0;keys={};if(phase==='play')pause()};
+function pad(dt){
+let g;try{g=Array.from(navigator.getGamepads()).find(Boolean)}catch{}
+gx=gy=look=0;if(!g){if(old.length&&phase==='play')pause();old=[];$('#pad').textContent='🎮 Press a controller button to connect';return}
+$('#pad').textContent='🟢 Controller connected • A to select';
+let b=g.buttons.map(o=>+o.pressed),hit=i=>b[i]&&!old[i],axis=i=>Math.abs(g.axes[i])>.19?g.axes[i]:0;
+gx=axis(0)+(b[15]||0)-(b[14]||0);gy=axis(1)+(b[13]||0)-(b[12]||0);look=axis(2);delay-=dt;
+if(hit(9)){if(phase==='menu')start();else pause()}
+else if(!$('main').hidden){if(Math.abs(gy)>.55&&delay<=0){select(sel+Math.sign(gy));delay=.28}if(!gy)delay=0;if(hit(0))opts[sel].click();if(hit(1)&&phase==='pause')pause()}
+else for(let i of [0,1,3])if(hit(i))action(i);old=b
+}
+function move(o,x,z,n){let l=Math.hypot(x,z);o.walk=l>.05;if(!o.walk)return;
+x=x/l*n;z=z/l*n;if(Math.abs(C*x-B*z)>.001)o.dir=Math.sign(C*x-B*z);
+if(free(o.x+x,o.z))o.x+=x;if(free(o.x,o.z+z))o.z+=z}
+function route(o,g){
+let q=[{x:Math.round(o.x*2)/2,z:Math.round(o.z*2)/2}],seen=new Set(),best=q[0];
+for(let i=0;i<q.length;i++){let v=q[i];if(dist(v,g)<dist(best,g))best=v;if(dist(best,g)<.4)break;
+for(let [a,b] of [[.5,0],[-.5,0],[0,.5],[0,-.5]]){let x=v.x+a,z=v.z+b,k=x*1000+z;if(!seen.has(k)&&free(x,z,.4)){seen.add(k);q.push({x,z,prev:v})}}}
+let list=[];while(best.prev){list.push(best);best=best.prev}return list.reverse()}
+function seek(o,g,n,dt){
+o.timer=(o.timer||0)-dt;if(o.to!==g||o.timer<=0){o.path=route(o,g);o.timer=o===cat?.55:3;o.to=g}
+while(o.path.length&&dist(o,o.path[0])<.16)o.path.shift();
+let v=o.path[0]||g;move(o,v.x-o.x,v.z-o.z,Math.min(n*dt,dist(o,v)))}
+function update(dt){
+if(pop){pop=Math.max(0,pop-dt);if(!pop)$('section').hidden=true;return}
+let key=k=>keys[k]||0;A+=(look+turn+key('x')-key('z'))*dt*2.2;C=Math.cos(A);B=Math.sin(A);
+let x=gx+jx+key('d')+key('arrowright')-key('a')-key('arrowleft'),z=gy+jy+key('s')+key('arrowdown')-key('w')-key('arrowup');
+cd-=dt;dash-=dt;noise-=dt;callcd-=dt;
+if(Math.hypot(x,z)>.1){p.lastX=x;p.lastZ=z}
+else if(dash>0){x=p.lastX??1;z=p.lastZ??0}
+if(!hide)move(p,C*x+B*z,-B*x+C*z,dt*(dash>0?8.4:4.15)*Math.min(1,Math.hypot(x,z)));else stay+=dt;
+near=null;for(let s of spots)if(dist(s,p)<1.65&&(!near||dist(s,p)<dist(near,p)))near=s;
+for(let k of ['x','z'])cam[k]+=(p[k]-cam[k])*(1-Math.exp(-dt*8));
+if(!spooked&&spooky()){spooked=true;surprise();if(pop)return}
+for(let o of ducks.slice(1)){if(o.found)continue;o.inside=dist(o,o.dest)<.5;if(!o.inside){seek(o,o.dest,1.9,dt);if(wait<=0&&dist(o,cat)<.75)o.found=true}}
+if(wait>0)wait-=dt;else{
+left-=dt;patrol-=dt;if(left<=0)return end(true);
+if(check){cat.walk=false;search-=dt;if(search<=0){
+if(hide===check)return end(false);
+for(let o of ducks.slice(1))if(o.inside&&o.dest===check)o.found=true;
+target=check=null;patrol=0}}
+else{
+if(noise>0)target=lure;
+else if(!hide&&dist(cat,p)<[5,7.5,10][level])target=p;
+else if(!target||target===p||target===lure||patrol<=0){let pool=spots.filter(s=>dist(p,s)<8&&dist(cat,s)>1.2);target=hide&&(stay>[11,7,5][level]||Math.random()<[.18,.42,.66][level])?hide:pick(pool.length?pool:spots);patrol=5}
+seek(cat,target,(target===p?[2.8,3.65,4.55]:[2.25,3.1,3.8])[level],dt);
+if(spots.includes(target)&&dist(cat,target)<1.05){check=target;search=[3.8,2.8,2.1][level];beep(260,120,.34)}
+if(target===lure&&dist(cat,lure)<.5)noise=0}
+if(!hide&&dist(cat,p)<.72&&dash<=0)return end(false)}
+$('#count').textContent='🐥 '+ducks.filter(o=>!o.found).length+'/'+ducks.length;
+$('#clock').textContent=wait>0?'⏳ '+Math.ceil(wait):'🌙 '+Math.ceil(left);
+let danger=hide&&check===hide;
+$('output').textContent=danger?'🚨 RUN! '+Math.ceil(search):hide?'🌿 Hidden • A to leave':near?'🟢 A • '+({Door:'Open door',Box:'Hide in box',Bin:'Climb inside',Car:'Hide behind car',Bush:'Hide in bush'}[near.k]):spooky()?'👻 Spooky Zone':wait>0?'Find a hiding spot!':dist(p,cat)<5?'😼 Kitty is nearby!':'Follow 👻 to the Spooky Zone';
+$('output').style.background=danger?'#d64a60':hide?'#29825b':'#453955';
+$('#use').innerHTML='<b>A</b>'+(hide?'EXIT':'HIDE');$('#run').innerHTML='<b>B</b>'+(dash>0?'GO!':cd>0?Math.ceil(cd):'RUN');$('#call').innerHTML='<b>Y</b>'+(callcd>0?Math.ceil(callcd):'QUACK')
+}
+function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;pad(dt);if(phase==='play')update(dt);else if(phase==='menu')A+=dt*.07;paint();requestAnimationFrame(loop)}requestAnimationFrame(loop)
+</script></html>
